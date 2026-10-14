@@ -274,6 +274,19 @@ def run_stream(model_name, ckpt, bin_name):
 
 def main():
     t0 = time.time()
+    if "--cross" in sys.argv:
+        # 2x2 off-diagonal cells: bearer-vs-stream confound test.
+        # Same seed/pairs per stream as the diagonal runs, so each stream
+        # is a paired comparison across bearers.
+        res4t = run_stream("stage4_knowledge", "stage4_knowledge.pt",
+                           "tinystories.tokens.bin")
+        res1w = run_stream("stage1_tinystories", "stage1_tinystories.pt",
+                           "wikipedia.tokens.bin")
+        (OUT_DIR / "self_wrong_cross.json").write_text(json.dumps(
+            {"stage4_on_tinystories": res4t, "stage1_on_wikipedia": res1w},
+            indent=2))
+        print(f"[done] {time.time()-t0:.1f}s -> {OUT_DIR/'self_wrong_cross.json'}")
+        return
     res4 = run_stream("stage4_knowledge", "stage4_knowledge.pt", "wikipedia.tokens.bin")
     res1 = run_stream("stage1_tinystories", "stage1_tinystories.pt", "tinystories.tokens.bin")
 
