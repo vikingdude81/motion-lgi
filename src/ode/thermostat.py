@@ -47,7 +47,8 @@ class ThermostatState(NamedTuple):
     temperature: float      # Instantaneous temperature estimate
 
 
-def compute_thermal_mass(state_dim: int, kT_target: float) -> float:
+def compute_thermal_mass(state_dim: int, kT_target: float,
+                         dim_scale: float | None = None) -> float:
     """
     Compute optimal thermal mass Q.
     
@@ -55,8 +56,17 @@ def compute_thermal_mass(state_dim: int, kT_target: float) -> float:
     N_dof * kT_target, where N_dof is degrees of freedom.
     
     For LGI, degrees of freedom = state dimension.
+    
+    IMPORTANT (NanoGPT crossover probe, 2026-10-14): the raw N*kT scaling
+    is far too inertial at transformer state dims (1024+). With Q = N*kT,
+    xi cannot respond within a t=1 integration window — the thermostat is
+    effectively off. Empirically Q ~ 0.001*N*kT (coupling timescale
+    tau ~ 0.03) tracks the dynamics at 1024-dim. dim_scale defaults to
+    0.001 for state_dim > 256 and 1.0 below (toy dims keep old behavior).
     """
-    return float(state_dim) * kT_target
+    if dim_scale is None:
+        dim_scale = 0.001 if state_dim > 256 else 1.0
+    return float(dim_scale) * float(state_dim) * kT_target
 
 
 class NoseHooverDynamics(eqx.Module):

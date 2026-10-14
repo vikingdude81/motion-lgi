@@ -177,22 +177,27 @@ class MotionInference(eqx.Module):
         # Augment with thermostat variable
         y0 = self.drift.make_initial_state(h0)
 
-        # Set up SDE terms
+        # Set up SDE terms (deterministic ODE path when sigma == 0:
+        # EulerHeun rejects non-MultiTerm inputs, so auto-select Tsit5)
         drift_term = diffrax.ODETerm(self.drift)
-        diffusion_term = diffrax.ControlTerm(
-            self.diffusion,
-            diffrax.VirtualBrownianTree(
-                t0=self.config.t0,
-                t1=self.config.t1,
-                tol=self.config.dt0 / 2,
-                shape=(self.config.state_dim + 1,),  # augmented dim
-                key=key,
-            ),
-        )
-        terms = diffrax.MultiTerm(drift_term, diffusion_term)
-
-        # Solver: EulerHeun for strong-order-1 SDE convergence
-        solver = diffrax.EulerHeun()
+        effective_sigma = self.config.noise_sigma * THERMAL_ZONES.get(
+            getattr(self.config, "thermal_zone", "CORE"), 1.0)
+        if effective_sigma > 0.0:
+            diffusion_term = diffrax.ControlTerm(
+                self.diffusion,
+                diffrax.VirtualBrownianTree(
+                    t0=self.config.t0,
+                    t1=self.config.t1,
+                    tol=self.config.dt0 / 2,
+                    shape=(self.config.state_dim + 1,),  # augmented dim
+                    key=key,
+                ),
+            )
+            terms = diffrax.MultiTerm(drift_term, diffusion_term)
+            solver = diffrax.EulerHeun()  # strong-order-1 SDE convergence
+        else:
+            terms = drift_term
+            solver = diffrax.Tsit5()
 
         # Save trajectory if diagnostics requested
         if return_diagnostics:

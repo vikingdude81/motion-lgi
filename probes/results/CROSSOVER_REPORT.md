@@ -77,3 +77,33 @@ Zero fixed points of `v(h)=0` found by Adam (8 seeds × 400 steps, tol 0.5) in a
 ## Raw data
 
 `probe/results/nanogpt_xi_probe_layer{4,12,20}.json`
+
+---
+
+## UPDATE — full 24-layer depth sweep (`probes/depth_sweep.py`)
+
+The 3-point sample was real. Full profile across all 24 blocks:
+
+- **Weight rel-dist: flat 0.050–0.059** across every layer. State-matched
+  analysis sees one uniform, small change. Nothing to distinguish depth.
+- **Function rel-dist: 0.27 → 0.86**, a 3× spread with a clear peak at
+  **L10–L13** (0.86, 0.71, 0.69, 0.61). Cosine agreement drops to 0.74
+  there — the velocity field *direction* is rewritten, not just magnitude.
+- **Flow speed |v| is U-shaped**: ~200 at L0 and L23, minimum ~55–80 at
+  L10–L13. **The layers where construction history rewrote the dynamics
+  most are exactly the layers where the flow is slowest.** Slow middle
+  layers = fine-grained computation = where training history accumulates.
+  Fast end layers are mostly transport.
+- **slow_frac = 0 at every layer**: no sample ever has |v| < 0.25× its own
+  layer mean. Near the embedding cloud the flow is never locally flat
+  relative to its own scale — Claude's slow-manifold re-specification gets
+  a nuanced answer: the slow structure exists as the U-shaped depth
+  profile, not as local rest regions in state space.
+
+Figure: `probes/results/depth_sweep.png` (top: weight vs function distance;
+bottom: |v| depth profile). Data: `probes/results/depth_sweep.json`.
+
+Engineering fixes propagated to src (per Claude): `compute_thermal_mass`
+now applies `dim_scale` (0.001 for dims >256, 1.0 below); `sde_solver`
+auto-selects Tsit5 when σ=0, EulerHeun otherwise. 20/20 tests pass.
+
