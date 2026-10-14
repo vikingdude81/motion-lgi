@@ -1,0 +1,28 @@
+# Motion-LGI Dependencies
+
+# Core ML / Differentiable Equations
+jax>=0.4.30
+jaxlib>=0.4.30
+diffrax>=0.6.0
+equinox>=0.11.0
+optax>=0.2.0
+
+# Entropy / Distribution
+pyzmq>=26.0.0
+numpy>=1.26.0
+
+# Visualization / Diagnostics
+matplotlib>=3.8.0
+plotly>=5.18.0
+
+# Config
+pyyaml>=6.0.0
+
+# Model Integration (when connecting 1B model)
+# torch>=2.2.0
+# transformers>=4.40.0
+
+# Dev / Testing
+pytest>=8.0.0
+jupyter>=1.0.0
+ipywidgets>=8.0.0

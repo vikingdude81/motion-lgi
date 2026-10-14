@@ -1,0 +1,52 @@
+# Motion-LGI: Single Node Configuration
+# Use this for local development on your 5090
+
+# ODE/SDE Solver
+solver:
+  state_dim: 16
+  hidden_dim: 64
+  t0: 0.0
+  t1: 1.0
+  dt0: 0.01
+  max_steps: 512
+
+# Thermostat
+thermostat:
+  kT_target: 0.1
+  Q: auto  # auto = state_dim * kT_target
+  rayleigh_coeff: 0.01
+  xi_init: 0.0
+  xi_min: -2.0
+  xi_max: 5.0
+
+# Noise
+noise:
+  sigma: 0.1
+  source: qrng_json               # prng | qrng_json | qrng_file | qrng_network
+  # Path to helios-trajectory-analysis QRNG stream files (glob supported)
+  # QHW (256-bit quantum hardware, 386K samples):
+  qrng_json_glob: "C:/Users/akbon/OneDrive/Documents/GitHub/helios-trajectory-analysis/qrng_streams/qrng_stream_qhw_*.json"
+  # Alternatives:
+  # ANU vacuum fluctuation:
+  #   qrng_json_glob: ".../anuqrngvacuumfl_*.json"
+  # IBM Quantum superconducting:
+  #   qrng_json_glob: ".../ibmquantum_ibm_fez_*.json"
+  qrng_file: null                 # Path to binary HWRNG file (legacy)
+  thermal_zone: CORE
+
+# Training (toy problem)
+training:
+  dataset: spiral
+  n_points: 500
+  noise: 0.3
+  epochs: 200
+  batch_size: 64
+  learning_rate: 0.001
+  seed: 42
+
+# Diagnostics
+diagnostics:
+  log_trajectories: true
+  log_energy: true
+  save_dir: ./logs
+  plot_interval: 20  # epochs between plots

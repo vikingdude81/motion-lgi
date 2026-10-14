@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motion-lgi"
+version = "0.1.0"
+description = "Motion-Based Lattice Grid Inference — Inference as continuous dynamical flow"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Alex"}]
+
+dependencies = [
+    "jax>=0.4.30",
+    "diffrax>=0.6.0",
+    "equinox>=0.11.0",
+    "optax>=0.2.0",
+    "pyzmq>=26.0.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "jupyter>=1.0.0",
+    "plotly>=5.18.0",
+]
+model = [
+    "torch>=2.2.0",
+    "transformers>=4.40.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

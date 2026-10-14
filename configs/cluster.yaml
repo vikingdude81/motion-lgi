@@ -1,0 +1,99 @@
+# Motion-LGI: Full Cluster Configuration
+# Deploy across your home cluster
+
+# Entropy Hub (runs on Threadripper/5090)
+hub:
+  address: 0.0.0.0
+  pub_port: 5555
+  feedback_port: 5556
+  broadcast_hz: 1000
+  field_shape: [64, 64, 3]
+  entropy_source: qrng_json
+  qrng_json_glob: "C:/Users/akbon/OneDrive/Documents/GitHub/helios-trajectory-analysis/qrng_streams/qrng_stream_qhw_*.json"
+
+# Thermal Gradient
+gradient:
+  T_core: 1.0
+  sigma_falloff: 1.5
+  min_temperature: 0.01
+  feedback_interval_ms: 100
+  meta_thermostat_gain: 0.1
+
+# Cluster Nodes
+nodes:
+  - node_id: threadripper-5090
+    host: localhost
+    thermal_zone: CORE
+    state_dim: 32
+    hidden_dim: 128
+    kT_target: 0.5
+    noise_sigma: 0.2
+    gpu: "cuda:0"  # RTX 5090
+
+  - node_id: xeon-3060
+    host: 192.168.1.101  # Update with actual IP
+    thermal_zone: MID
+    state_dim: 32
+    hidden_dim: 128
+    kT_target: 0.1
+    noise_sigma: 0.1
+    gpu: "cuda:0"  # RTX 3060
+
+  - node_id: ryzen-4070
+    host: 192.168.1.102  # Update with actual IP
+    thermal_zone: MID
+    state_dim: 32
+    hidden_dim: 128
+    kT_target: 0.1
+    noise_sigma: 0.1
+    gpu: "cuda:0"  # RTX 4070
+
+  - node_id: ryzen-a2000
+    host: 192.168.1.103  # Update with actual IP
+    thermal_zone: EDGE
+    state_dim: 32
+    hidden_dim: 64
+    kT_target: 0.01
+    noise_sigma: 0.05
+    gpu: "cuda:0"  # RTX A2000
+
+# Inference Pipeline
+pipeline:
+  # Default trajectory routing: CORE → MID → EDGE
+  default_route:
+    - threadripper-5090
+    - xeon-3060
+    - ryzen-a2000
+  # Creative tasks: more time in CORE
+  creative_route:
+    - threadripper-5090
+    - threadripper-5090  # Double pass at high temperature
+    - ryzen-4070
+    - ryzen-a2000
+  # Safety-critical: extra MID refinement
+  safety_route:
+    - threadripper-5090
+    - xeon-3060
+    - ryzen-4070
+    - ryzen-a2000
+
+# Solver
+solver:
+  t0: 0.0
+  t1: 1.0
+  dt0: 0.01
+  max_steps: 512
+
+# Thermostat (per-node overrides above, these are defaults)
+thermostat:
+  Q: auto
+  rayleigh_coeff: 0.01
+  xi_min: -2.0
+  xi_max: 5.0
+
+# Diagnostics
+diagnostics:
+  log_trajectories: true
+  log_energy: true
+  save_dir: ./logs/cluster
+  aggregate_interval_s: 5  # How often to print cluster status
