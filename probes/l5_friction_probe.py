@@ -61,11 +61,15 @@ DT, NSTEPS = 0.01, 100
 XI_MIN, XI_MAX = -2.0, 5.0
 CHUNK = 48
 
-ARMS = {
-    "M1": (BASE_EXP / "phase1_baseline" / "best_model.pt", False),
-    "M2b": (RESULTS / "M2b_adapted_retrofit" / "best_model.pt", True),
-    "M3": (RESULTS / "M3_grown_in" / "best_model.pt", True),
-}
+ARMS = {}  # built in main() from --results_dir (default: seed-1234 CPU run)
+
+
+def build_arms(results_dir: Path):
+    return {
+        "M1": (BASE_EXP / "phase1_baseline" / "best_model.pt", False),
+        "M2b": (results_dir / "M2b_adapted_retrofit" / "best_model.pt", True),
+        "M3": (results_dir / "M3_grown_in" / "best_model.pt", True),
+    }
 
 
 def setup_numerics():
@@ -284,6 +288,20 @@ def paired_stats(a, b):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results_dir", default=None,
+                    help="dir containing M2b_adapted_retrofit/ and M3_grown_in/ "
+                         "checkpoints (e.g. a suite seed dir). Default: seed-1234 CPU run.")
+    ap.add_argument("--out_tag", default="",
+                    help="suffix for output filenames, e.g. _seed_2234")
+    args = ap.parse_args()
+    global ARMS
+    results_dir = Path(args.results_dir) if args.results_dir else RESULTS
+    ARMS = build_arms(results_dir)
+    tag = args.out_tag
+    print(f"arms: { {k: str(v[0]) for k, v in ARMS.items()} }", flush=True)
+
     setup_numerics()
     t0 = time.time()
     stream = get_stream()
@@ -327,12 +345,13 @@ def main():
                     "ctx_len": CTX_LEN, "dt": DT, "steps": NSTEPS, "seed": RNG_SEED,
                     "instrument": "Nose-Hoover xi, Tsit5 dt=0.01 x100, Q=0.001*C*kT, float32",
                     "arms": {k: str(v[0]) for k, v in ARMS.items()},
+                    "train_seed": results_dir.name,
                     "runtime_s": time.time() - t0},
            "summary": summary, "contrasts": contrasts}
-    p = OUT_DIR / "l5_friction_results.json"
+    p = OUT_DIR / f"l5_friction_results{tag}.json"
     json.dump(out, open(p, "w"), indent=1)
     # raw arrays
-    np.savez_compressed(OUT_DIR / "l5_friction_raw.npz",
+    np.savez_compressed(OUT_DIR / f"l5_friction_raw{tag}.npz",
                         **{f"{a}_{k}": data[a][k] for a in data for k in ("xi", "v0")})
 
     print("\n===== per-arm profiles =====")
