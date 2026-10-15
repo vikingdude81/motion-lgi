@@ -1,0 +1,26 @@
+1536 pairs over cells ['s1t', 's1w', 's4t', 's4w']; event threshold |gap| >= 0.3
+
+== 1. EVENT DIRECTION (pair-level gap = mean over layers of xi_wrong - xi_self)
+   ALL                    n=1536  wrong-colder  97 ( 6.3%)  wrong-warmer  96 ( 6.2%)  colder-share 50.3%  sign-test p=1
+   cell s1t               n= 384  wrong-colder  20 ( 5.2%)  wrong-warmer  30 ( 7.8%)  colder-share 40.0%  sign-test p=0.203
+   cell s1w               n= 384  wrong-colder  24 ( 6.2%)  wrong-warmer  13 ( 3.4%)  colder-share 64.9%  sign-test p=0.0989
+   cell s4t               n= 384  wrong-colder  25 ( 6.5%)  wrong-warmer  27 ( 7.0%)  colder-share 48.1%  sign-test p=0.89
+   cell s4w               n= 384  wrong-colder  28 ( 7.3%)  wrong-warmer  26 ( 6.8%)  colder-share 51.9%  sign-test p=0.892
+   group native           n= 768  wrong-colder  48 ( 6.2%)  wrong-warmer  56 ( 7.3%)  colder-share 46.2%  sign-test p=0.493
+   group foreign          n= 768  wrong-colder  49 ( 6.4%)  wrong-warmer  40 ( 5.2%)  colder-share 55.1%  sign-test p=0.397
+   asymmetry mean(gap) raw/trimmed/median: +0.0046 / -0.0001 / +0.0000
+   among |gap|>=0.3: mean +0.045  (negatives mean -0.515, positives mean +0.611)
+
+== 2. PER-POSITION event rate (|gap| >= thresh, either direction)
+   pos 0:  13.3%  (colder  5.7% / warmer  7.6%)  n=384
+   pos 1:  14.3%  (colder  7.6% / warmer  6.8%)  n=384
+   pos 2:   9.4%  (colder  4.7% / warmer  4.7%)  n=384
+   pos 3:  13.3%  (colder  7.3% / warmer  6.0%)  n=384
+
+== 3. PILOT pair-level direction (128 pairs, same definition)
+   PILOT ALL              n= 128  wrong-colder   9 ( 7.0%)  wrong-warmer   4 ( 3.1%)  colder-share 69.2%  sign-test p=0.267
+
+== 4. CLUSTER (offset) BOOTSTRAP of the interaction, foreign - native, trimmed 20%
+   offsets per group: native 192, foreign 192
+   interaction = -0.00031   cluster-bootstrap 95% CI [-0.00100, +0.00031]  CROSSES 0
+   wrong-colder event-rate diff (foreign-native) = +0.0013  cluster 95% CI [-0.0208, +0.0221]

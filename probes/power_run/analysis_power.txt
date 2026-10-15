@@ -1,0 +1,23 @@
+loaded 3072 pair measurements; bearers=['foreign', 'native']
+
+== bearer foreign: n=768 matched pairs
+   raw mean gap   = +0.0010
+   20% trimmed    = -0.0003
+   median         = +0.0000
+   friction events (gap<=-0.3): 49/768 = 6.4%
+
+== bearer native: n=768 matched pairs
+   raw mean gap   = +0.0081
+   20% trimmed    = +0.0000
+   median         = +0.0000
+   friction events (gap<=-0.3): 48/768 = 6.2%
+
+== interaction (trimmed, foreign - native) = -0.0003
+   pair-level bootstrap 95% CI = [-0.0009, +0.0002]  CROSSES 0 -> NO CLAIM
+   Mann-Whitney foreign (wrong vs self): U=289649 p=0.5449
+   Mann-Whitney native (wrong vs self): U=298082 p=0.7154
+   Fisher event-rate foreign 49/768 vs native 48/768: p=1
+   bootstrap SE = 0.0003; observed/SE = -1.09 sigma
+   pairs/cell needed for 2 sigma at this effect size ~ 2574
+
+DECISION RULE (from the retraction): claim the interaction only if bootstrap CI excludes 0 AND trimmed means agree in direction AND event rates differ.

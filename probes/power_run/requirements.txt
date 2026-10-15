@@ -1,0 +1,4 @@
+numpy>=1.24
+scipy>=1.10
+# GPU path (only if porting the integrator to torch):
+# torch>=2.3  — install the CUDA build matching the node's driver (see pytorch.org)
