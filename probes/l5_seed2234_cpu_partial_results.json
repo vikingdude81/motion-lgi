@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "base_dir": "C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425",
+    "seed": 2234,
+    "device": "cpu",
+    "threads": 16,
+    "max_val_samples": 1000,
+    "epochs_m3": 20,
+    "epochs_m2b": 10,
+    "mem_rank": 64,
+    "mem_slots": 512,
+    "steps_per_epoch": 913
+  },
+  "conditions": {
+    "M1_vanilla": {
+      "condition": "M1_vanilla",
+      "n_val_samples": 1000,
+      "nll_full": 0.5164285942651331,
+      "nll_erased": 0.5164285942651331,
+      "delta_nll": 0.0,
+      "delta_nll_ci95": [
+        0.0,
+        0.0
+      ],
+      "ppl_full": 1.6760311608256586,
+      "ppl_erased": 1.6760311608256586,
+      "channel_stats": {},
+      "verdict": "independent"
+    },
+    "M2a_inference_retrofit": {
+      "condition": "M2a_inference_retrofit",
+      "n_val_samples": 1000,
+      "nll_full": 0.5164285942651331,
+      "nll_erased": 0.5164285942651331,
+      "delta_nll": 0.0,
+      "delta_nll_ci95": [
+        0.0,
+        0.0
+      ],
+      "ppl_full": 1.6760311608256586,
+      "ppl_erased": 1.6760311608256586,
+      "channel_stats": {
+        "gate": 0.0,
+        "n_written": 512,
+        "read_norm_ratio": 0.0,
+        "attn_entropy": 6.227381706237793
+      },
+      "verdict": "independent"
+    },
+    "M2b_adapted_retrofit": {
+      "condition": "M2b_adapted_retrofit",
+      "n_val_samples": 1000,
+      "nll_full": 0.5369031596854329,
+      "nll_erased": 0.5369029390048236,
+      "delta_nll": -2.206806093454361e-07,
+      "delta_nll_ci95": [
+        -3.058025613427162e-07,
+        -1.3412535190582275e-07
+      ],
+      "ppl_full": 1.710700883079518,
+      "ppl_erased": 1.7107005055610465,
+      "channel_stats": {
+        "gate": -0.0005752146826125681,
+        "n_written": 117376,
+        "read_norm_ratio": 7.437118620146066e-05,
+        "attn_entropy": 6.03206729888916
+      },
+      "verdict": "RECORD_IS_TAX",
+      "train_minutes": 188.65058526992797,
+      "best_val_nll": 0.5349990498521697,
+      "best_epoch": 1,
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 0.6226566788400774,
+          "val_nll": 0.5385984940962358,
+          "sec": 1142.2671554088593
+        },
+        {
+          "epoch": 1,
+          "train_loss": 0.6163972614237148,
+          "val_nll": 0.5349990498521697,
+          "sec": 1166.3239040374756
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.6087475555488863,
+          "val_nll": 0.5364813188077191,
+          "sec": 1160.0286040306091
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6016428936742091,
+          "val_nll": 0.5644573977889827,
+          "sec": 1163.2904875278473
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.5951002456925132,
+          "val_nll": 0.6418736871396001,
+          "sec": 1151.5148875713348
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.588704998332595,
+          "val_nll": 0.5641169139442631,
+          "sec": 1121.4604964256287
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.5827262490367576,
+          "val_nll": 0.918755764457459,
+          "sec": 1113.019196510315
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.577456749347319,
+          "val_nll": 0.9522802134110828,
+          "sec": 1100.4533927440643
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.5721651845471882,
+          "val_nll": 1.081989887305501,
+          "sec": 1102.5866439342499
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5671392052157946,
+          "val_nll": 1.7288837678895244,
+          "sec": 1098.052349805832
+        }
+      ]
+    }
+  }
+}
