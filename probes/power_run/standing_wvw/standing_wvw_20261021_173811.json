@@ -1,0 +1,29 @@
+{
+  "run": "20261021_173811",
+  "n_pairs": 1536,
+  "cells": [
+    "s4w",
+    "s1t"
+  ],
+  "n_offsets_per_cell": 192,
+  "device": "cuda",
+  "seconds": 73.9,
+  "raw_mean_gap": 0.007807464036096927,
+  "trimmed_mean_gap": 5.711646298434077e-05,
+  "median_gap": 0.0,
+  "bootstrap_ci95_mean_gap": [
+    -0.00010074946103417532,
+    0.00022357150241553218
+  ],
+  "event_thresh": -0.3,
+  "events_cold": 78,
+  "events_hot": 85,
+  "event_rate": 0.05078125,
+  "symmetry_p_cold_vs_hot": 0.6385215487731511,
+  "baseline_rate_descriptive_only": 0.06315104166666667,
+  "rate_vs_baseline_p_descriptive": 0.04611217603601868,
+  "mannwhitney_U": 1193465.5,
+  "mannwhitney_p": 0.5740317288060586,
+  "verdict": "PASS (null holds: pipeline control is clean)",
+  "baseline_reference": "powered run 2026-10-14: friction events 97 vs 96, Fisher p=1; interaction CI crossed 0"
+}

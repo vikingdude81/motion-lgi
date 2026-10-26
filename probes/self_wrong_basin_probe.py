@@ -208,15 +208,19 @@ def xi_signature(model, states, layer, pos, kT):
     return float(sol.ys[0, N_EMBD])
 
 
-def run_stream(model_name, ckpt, bin_name):
-    print(f"\n=== {model_name} on {bin_name} ===", flush=True)
+def run_stream(model_name, ckpt, bin_name, pair_lo=0, pair_hi=None, n_total=None):
+    print(f"\n=== {model_name} on {bin_name} pairs [{pair_lo}:{pair_hi}] ===", flush=True)
     model = load_model(ckpt)
     bin_path = DATA_DIR / bin_name
     if not bin_path.exists():
         bin_path = Path(NANOGPT_DIR) / bin_name  # tinystories bin lives at repo root
     stream = np.fromfile(bin_path, dtype=np.uint16)
     rng = np.random.RandomState(11)
-    offsets = rng.randint(100, len(stream) - 2 * WRONG_OFFSET, size=N_PAIRS)
+    n_total = n_total or N_PAIRS
+    # prefix-stable: first k offsets identical regardless of n_total,
+    # so shards and cross-bearer cells stay paired by index.
+    offsets = rng.randint(100, len(stream) - 2 * WRONG_OFFSET,
+                          size=n_total)[pair_lo:pair_hi if pair_hi is not None else n_total]
 
     # surprise ratio across ALL layers
     speed_s = np.zeros(N_LAYER)
@@ -267,13 +271,39 @@ def run_stream(model_name, ckpt, bin_name):
         xs, xw = xi_by_layer[L]["self"], xi_by_layer[L]["wrong"]
         print(f"[L{L:02d}] sep d(T)/d(0) = {np.mean(s):.3f} +- {np.std(s):.3f} | "
               f"xi self {np.mean(xs):+.3f} wrong {np.mean(xw):+.3f}")
-    return {"model": model_name, "ratio_by_layer": ratio.tolist(),
+    return {"model": model_name, "speed_s": speed_s.tolist(),
+            "speed_w": speed_w.tolist(),
+            "ratio_by_layer": ratio.tolist(),
             "sep": {str(L): sep_by_layer[L] for L in SEP_LAYERS},
             "xi": {str(L): xi_by_layer[L] for L in SEP_LAYERS}}
 
 
+CELLS = {
+    "s4w": ("stage4_knowledge", "stage4_knowledge.pt", "wikipedia.tokens.bin"),
+    "s4t": ("stage4_knowledge", "stage4_knowledge.pt", "tinystories.tokens.bin"),
+    "s1t": ("stage1_tinystories", "stage1_tinystories.pt", "tinystories.tokens.bin"),
+    "s1w": ("stage1_tinystories", "stage1_tinystories.pt", "wikipedia.tokens.bin"),
+}
+
+
 def main():
     t0 = time.time()
+    # --- sharded mode: one cell, one pair-range, one worker process ---
+    if "--cell" in sys.argv:
+        cell = sys.argv[sys.argv.index("--cell") + 1]
+        k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+        n_total = int(sys.argv[sys.argv.index("--npairs") + 1]) if "--npairs" in sys.argv else N_PAIRS
+        chunk = (n_total + n - 1) // n
+        lo, hi = k * chunk, min((k + 1) * chunk, n_total)
+        if lo >= hi:
+            return
+        name, ckpt, bin_name = CELLS[cell]
+        res = run_stream(name, ckpt, bin_name, pair_lo=lo, pair_hi=hi, n_total=n_total)
+        shard_dir = OUT_DIR / "shards"
+        shard_dir.mkdir(exist_ok=True)
+        (shard_dir / f"{cell}_shard{k}of{n}.json").write_text(json.dumps(res, indent=2))
+        print(f"[done] {time.time()-t0:.1f}s -> shards/{cell}_shard{k}of{n}.json")
+        return
     if "--cross" in sys.argv:
         # 2x2 off-diagonal cells: bearer-vs-stream confound test.
         # Same seed/pairs per stream as the diagonal runs, so each stream
