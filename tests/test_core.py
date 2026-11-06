@@ -86,7 +86,7 @@ class TestThermostat:
     """Test Nosé-Hoover thermostat."""
 
     def test_augmented_state_shape(self):
-        from src.ode.thermostat import NoseHooverDynamics, ThermostatConfig
+        from src.ode.thermostat import NoseHooverDynamics
         from src.model.velocity_field import MLPVelocityField
 
         key = jax.random.PRNGKey(0)

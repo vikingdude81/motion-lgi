@@ -13,11 +13,10 @@ Monitoring energy validates that the thermostat and thermal gradient
 are working correctly.
 """
 
-import jax
 import jax.numpy as jnp
 import numpy as np
-from typing import Dict, Optional
-from dataclasses import dataclass, field
+from typing import Dict
+from dataclasses import dataclass
 
 
 @dataclass

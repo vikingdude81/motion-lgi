@@ -26,10 +26,10 @@ import jax.numpy as jnp
 import equinox as eqx
 import diffrax
 import lineax as lx
-from typing import NamedTuple, Optional, Callable
+from typing import NamedTuple
 
 from src.ode.thermostat import NoseHooverDynamics, ThermostatConfig
-from src.model.velocity_field import MLPVelocityField, ResNetVelocityField
+from src.model.velocity_field import ResNetVelocityField
 
 
 class SDEConfig(NamedTuple):

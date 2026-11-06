@@ -27,11 +27,11 @@ import numpy as np
 import struct
 import time
 import threading
-from typing import Optional, Callable
+from typing import Optional
 from dataclasses import dataclass
 
 from src.entropy.qrng_source import EntropySource, PRNGSource, QRNGJsonSource
-from src.entropy.thermal_gradient import ThermalGradient, ThermalGradientConfig
+from src.entropy.thermal_gradient import ThermalGradient
 
 
 @dataclass
@@ -140,7 +140,7 @@ class EntropyHub:
         )
         self._feedback_thread.start()
 
-        print(f"[HUB] Entropy backbone started")
+        print("[HUB] Entropy backbone started")
         print(f"  PUB: tcp://*:{self.config.pub_port}")
         print(f"  PULL: tcp://*:{self.config.feedback_port}")
         print(f"  Source: {self.entropy_source.name()}")

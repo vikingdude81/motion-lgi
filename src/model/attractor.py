@@ -11,9 +11,7 @@ These tools help you:
 
 import jax
 import jax.numpy as jnp
-import equinox as eqx
-from typing import List, Tuple, Optional
-from functools import partial
+from typing import List
 
 
 def find_fixed_points(velocity_field, state_dim: int, n_probes: int = 1000,

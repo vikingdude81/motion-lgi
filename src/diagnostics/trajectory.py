@@ -8,7 +8,6 @@ Provides tools to:
     - Compare QRNG vs PRNG trajectory statistics
 """
 
-import jax.numpy as jnp
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection

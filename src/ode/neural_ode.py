@@ -15,10 +15,9 @@ import jax.numpy as jnp
 import equinox as eqx
 import diffrax
 import optax
-from functools import partial
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
-from src.model.velocity_field import MLPVelocityField, ResNetVelocityField
+from src.model.velocity_field import ResNetVelocityField
 
 
 class ODEConfig(NamedTuple):
@@ -225,8 +224,8 @@ def train_neural_ode(num_epochs: int = 200, batch_size: int = 64,
     print("Stage 1: Neural ODE on Two Spirals")
     print("=" * 60)
     print(f"  Samples: {n_samples}")
-    print(f"  State dim: 16, Hidden dim: 64")
-    print(f"  Integration: t=[0, 1], adaptive Heun solver")
+    print("  State dim: 16, Hidden dim: 64")
+    print("  Integration: t=[0, 1], adaptive Heun solver")
     print()
 
     losses = []

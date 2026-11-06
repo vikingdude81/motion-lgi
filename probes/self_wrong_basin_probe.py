@@ -29,7 +29,6 @@ CPU-only, Strata-safe.
 import json
 import sys
 import time
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -163,7 +162,6 @@ def torch_v(model, states, layer, h):
 
 def euler_flow(vf_fn, h0, t1=1.0, dt=0.01):
     h = h0.clone()
-    d0 = None
     for _ in range(int(t1 / dt)):
         with torch.no_grad():
             h = h + dt * vf_fn(h)
@@ -199,7 +197,7 @@ def xi_signature(model, states, layer, pos, kT):
     from src.ode.thermostat import ThermostatConfig, NoseHooverDynamics
     drift = NoseHooverDynamics(velocity_field=vf, state_dim=N_EMBD,
         config=ThermostatConfig(kT_target=kT, Q=Q, rayleigh_coeff=0.0))
-    blk = model.blocks[layer]
+    model.blocks[layer]
     k_ctx, v_ctx = make_ctx_cache(model, states, layer)
     h0 = states[layer][0, CTX_LEN + pos].numpy().astype(np.float32)
     y0 = drift.make_initial_state(jnp.asarray(h0))

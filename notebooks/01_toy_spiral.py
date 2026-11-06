@@ -16,10 +16,8 @@
 
 # %%
 import jax
-import jax.numpy as jnp
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
 
 # Check GPU
 print(f"JAX devices: {jax.devices()}")
@@ -32,7 +30,7 @@ key = jax.random.PRNGKey(42)
 
 # %%
 from src.ode.neural_ode import (
-    NeuralODEClassifier, make_spiral_dataset, train_neural_ode
+    make_spiral_dataset, train_neural_ode
 )
 
 # Generate dataset

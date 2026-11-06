@@ -20,8 +20,8 @@ dynamically (meta-thermostat).
 """
 
 import numpy as np
-from typing import Dict, NamedTuple, Optional
-from dataclasses import dataclass, field
+from typing import Dict, NamedTuple
+from dataclasses import dataclass
 import time
 
 

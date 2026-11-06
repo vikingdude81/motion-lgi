@@ -2,7 +2,6 @@
 Reports seconds per offset (= 4 pairs = 32 xi solves x 100 Tsit5 steps) and extrapolates the full run."""
 import time
 
-import numpy as np
 import torch
 
 import xi_sim as X

@@ -1,7 +1,7 @@
 """Inspect NanoGPT checkpoints for the Motion-LGI crossover probe."""
 import torch
 from pathlib import Path
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 @dataclass
 class TrainingConfig:

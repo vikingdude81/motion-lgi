@@ -13,14 +13,13 @@ the interface for cluster orchestration.
 
 import jax
 import jax.numpy as jnp
-import numpy as np
 import time
 from typing import Optional, Dict, Any
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-from src.entropy.zmq_backbone import EntropySubscriber, BackboneConfig
+from src.entropy.zmq_backbone import EntropySubscriber
 from src.entropy.qrng_source import QRNGNetworkSource
-from src.ode.sde_solver import MotionInference, SDEConfig, THERMAL_ZONES
+from src.ode.sde_solver import MotionInference, SDEConfig
 
 
 @dataclass

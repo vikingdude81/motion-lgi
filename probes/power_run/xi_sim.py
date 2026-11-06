@@ -18,7 +18,6 @@ Module contract for power_driver.py: measure_pair(spec, device) / measure_pairs_
 """
 import copy
 import json
-import os
 import sys
 from pathlib import Path
 

@@ -14,10 +14,12 @@ doesn't need to know which source is active.
 import json
 import glob
 import numpy as np
-import time
 from abc import ABC, abstractmethod
-from typing import Optional, List, Union
+from typing import Optional, List, Union, TYPE_CHECKING
 from pathlib import Path
+
+if TYPE_CHECKING:
+    import jax  # only referenced in the "jax.random.PRNGKey" string annotation
 
 
 class EntropySource(ABC):

@@ -24,7 +24,6 @@ The thermal mass Q controls thermostat responsiveness:
 Stage 2 of the research plan.
 """
 
-import jax
 import jax.numpy as jnp
 import equinox as eqx
 from typing import NamedTuple

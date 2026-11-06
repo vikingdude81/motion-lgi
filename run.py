@@ -13,7 +13,6 @@ Run the research stages sequentially:
 """
 
 import argparse
-import sys
 
 
 def stage_1():
@@ -39,7 +38,6 @@ def stage_2():
     from src.ode.sde_solver import MotionInference, SDEConfig
     from src.ode.neural_ode import make_spiral_dataset
     import jax
-    import jax.numpy as jnp
 
     key = jax.random.PRNGKey(42)
     k1, k2 = jax.random.split(key)
@@ -62,7 +60,7 @@ def stage_2():
         print(f"  Sample {i*40:3d}: ξ_final={diag['final_xi']:+.4f}, "
               f"KE_final={diag['final_ke']:.4f}, ξ_range={xi_range}")
 
-    print(f"\n✓ Stage 2 complete. Thermostat active.")
+    print("\n✓ Stage 2 complete. Thermostat active.")
 
 
 def stage_3():
@@ -74,7 +72,6 @@ def stage_3():
 
     from src.ode.sde_solver import MotionInference, SDEConfig, THERMAL_ZONES
     from src.ode.neural_ode import make_spiral_dataset
-    from src.diagnostics.energy import EnergyMonitor
     import jax
     import jax.numpy as jnp
 
@@ -126,9 +123,9 @@ def stage_3():
     import numpy as np
     outputs = np.array(outputs)
     print(f"  Mean: {outputs.mean():.4f}, Std: {outputs.std():.4f}")
-    print(f"  Low std = converging to same attractor despite different noise")
+    print("  Low std = converging to same attractor despite different noise")
 
-    print(f"\n✓ Stage 3 complete. SDE system operational.")
+    print("\n✓ Stage 3 complete. SDE system operational.")
 
 
 HELIOS_QHW_GLOB = (
@@ -148,7 +145,6 @@ def stage_4(qrng_glob: str = HELIOS_QHW_GLOB):
     from src.ode.neural_ode import make_spiral_dataset
     from src.entropy.qrng_source import PRNGSource, QRNGJsonSource
     import jax
-    import jax.numpy as jnp
     import numpy as np
 
     # Load sources
@@ -180,7 +176,7 @@ def stage_4(qrng_glob: str = HELIOS_QHW_GLOB):
     print(f"  Running {n_trials} trials per source on {n_trials} inputs...")
 
     def collect_trajectories(source, label):
-        ke_list, xi_list, outputs = [], [], []
+        ke_list, xi_list, _outputs = [], [], []
         for i in range(n_trials):
             k_fallback, key_inner = jax.random.split(jax.random.PRNGKey(i + 1000))
             _, diag = system(
@@ -218,7 +214,7 @@ def stage_4(qrng_glob: str = HELIOS_QHW_GLOB):
     except ImportError:
         print("\n  (Install scipy for Mann-Whitney U test: pip install scipy)")
 
-    print(f"\n✓ Stage 4 complete.")
+    print("\n✓ Stage 4 complete.")
 
 
 def stage_5(qrng_glob: str = HELIOS_QHW_GLOB):
@@ -230,7 +226,6 @@ def stage_5(qrng_glob: str = HELIOS_QHW_GLOB):
 
     import time
     import jax
-    import jax.numpy as jnp
     import numpy as np
     from src.entropy.qrng_source import PRNGSource, QRNGJsonSource
     from src.entropy.zmq_backbone import (
@@ -360,7 +355,7 @@ def stage_5(qrng_glob: str = HELIOS_QHW_GLOB):
         sub.stop()
     hub.stop()
 
-    print(f"\n✓ Stage 5 complete. ZMQ backbone operational.")
+    print("\n✓ Stage 5 complete. ZMQ backbone operational.")
 
 
 def stage_6(model_name: str = "gpt2",
@@ -411,11 +406,11 @@ def stage_6(model_name: str = "gpt2",
     # --- 2. Quick sanity check: velocity field produces non-trivial output ---
     h_test = jnp.ones(state_dim) * 0.1
     v_test = vf(0.0, h_test)
-    print(f"  Sanity check:")
+    print("  Sanity check:")
     print(f"    |velocity| = {float(jnp.linalg.norm(v_test)):.6f}")
     print(f"    velocity std = {float(jnp.std(v_test)):.6f}")
     assert float(jnp.linalg.norm(v_test)) > 1e-8, "Velocity field is dead"
-    print(f"    ✓ Non-trivial velocity\n")
+    print("    ✓ Non-trivial velocity\n")
 
     # --- 3. Wrap in MotionInference (SDE + thermostat + noise) ---
     k_sys, key = jax.random.split(key)
@@ -472,7 +467,7 @@ def stage_6(model_name: str = "gpt2",
         print("    (QRNG files not found — skipping comparison)")
 
     # --- 6. Tokenizer round-trip demo (text → latent → SDE → latent → decode) ---
-    print(f"\n  Text ↔ Latent round-trip demo:")
+    print("\n  Text ↔ Latent round-trip demo:")
     try:
         tokenizer = AutoTokenizer.from_pretrained(model_name)
         hf_model = AutoModelForCausalLM.from_pretrained(
@@ -500,11 +495,11 @@ def stage_6(model_name: str = "gpt2",
         print(f"    Input latent  |h| = {float(jnp.linalg.norm(latent_in)):.4f}")
         print(f"    Output latent |h| = {float(jnp.linalg.norm(latent_out)):.4f}")
         print(f"    Thermostat ξ = {diag['final_xi']:.4f},  KE = {diag['final_ke']:.6f}")
-        print(f"    ✓ Text→Embed→SDE→Latent pipeline functional")
+        print("    ✓ Text→Embed→SDE→Latent pipeline functional")
     except Exception as e:
         print(f"    Round-trip demo skipped: {e}")
 
-    print(f"\n✓ Stage 6 complete. Transformer velocity field operational.")
+    print("\n✓ Stage 6 complete. Transformer velocity field operational.")
 
 
 def stage_7(model_name: str = "gpt2",
@@ -523,7 +518,6 @@ def stage_7(model_name: str = "gpt2",
     import time as _time
 
     from src.model.velocity_field import TransformerVelocityField
-    from src.ode.sde_solver import SDEConfig
     from src.entropy.qrng_source import QRNGJsonSource, PRNGSource
     from src.entropy.zmq_backbone import (
         EntropyHub, EntropySubscriber, BackboneConfig,
@@ -546,7 +540,7 @@ def stage_7(model_name: str = "gpt2",
         device=device,
         key=k_vf,
     )
-    print(f"  ✓ Velocity field loaded\n")
+    print("  ✓ Velocity field loaded\n")
 
     # ── 2. Start ZMQ entropy backbone with QRNG ────────────────────────────
     print("  Starting ZMQ entropy backbone...")
@@ -661,7 +655,7 @@ def stage_7(model_name: str = "gpt2",
         all_results.append(step_info)
 
     # ── 5. Analyze trajectory handoff physics ───────────────────────────────
-    print(f"\n  Trajectory Handoff Analysis:")
+    print("\n  Trajectory Handoff Analysis:")
     for zone_idx, nid in enumerate(pipeline):
         norms = [r[zone_idx]["out_norm"] for r in all_results]
         xis = [r[zone_idx]["xi"] for r in all_results]
@@ -676,7 +670,7 @@ def stage_7(model_name: str = "gpt2",
     # CORE (hot) should have high variance, EDGE (cold) should converge
     core_norms = np.array([r[0]["out_norm"] for r in all_results])
     edge_norms = np.array([r[2]["out_norm"] for r in all_results])
-    print(f"\n  Physical consistency:")
+    print("\n  Physical consistency:")
     print(f"    CORE std / EDGE std = {core_norms.std():.4f} / "
           f"{edge_norms.std():.4f} = {core_norms.std() / max(edge_norms.std(), 1e-8):.2f}x")
 
@@ -695,7 +689,7 @@ def stage_7(model_name: str = "gpt2",
         node.disconnect()
     hub.stop()
 
-    print(f"\n✓ Stage 7 complete. Multi-node cluster with transformer VF operational.")
+    print("\n✓ Stage 7 complete. Multi-node cluster with transformer VF operational.")
 
 
 def main():
