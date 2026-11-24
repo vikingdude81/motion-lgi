@@ -6,6 +6,7 @@ setlocal
 set B=E:\motion-lgi\probes\devcohort
 cd /d %B%
 echo [%date% %time%] CHAIN-START >> chain.log
+ping -n 91 127.0.0.1 >nul
 python post_discord.py "L5-DEV chain FIRED: Strata unloading now (main brain offline ~5-6h). Cohort = 12 seeds x (train M1/M2b/M3 + bearer surgery battery). Helper posts each seed live via REST. Brain auto-reloads at the end." >> chain.log 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -File devcohort_stop_strata.ps1 >> chain.log 2>&1
 start /b "" cmd /c "nvidia-smi dmon -i 0 -s umtpc -d 30 -c 900 > dmon_devcohort.log 2>&1"
