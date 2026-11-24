@@ -34,6 +34,15 @@ def log(msg: str):
         f.write(line + "\n")
 
 
+def notify(msg: str):
+    """Live progress to the Discord thread via REST (works with the brain down)."""
+    try:
+        subprocess.run([sys.executable, str(HERE / "post_discord.py"), msg],
+                       timeout=30, capture_output=True)
+    except Exception:
+        pass
+
+
 def preflight(force: bool) -> bool:
     try:
         out = subprocess.check_output(
@@ -175,10 +184,21 @@ def main():
                     log(f"train seed {seed} FAILED rc={rc} — continuing")
         if (sd / "battery.json").exists():
             log(f"skip battery seed {seed} (exists)")
-            continue
-        run_stage([sys.executable, str(BATTERY), "--results_dir", str(sd),
-                   "--device", args.device], f"battery seed {seed}")
+        else:
+            run_stage([sys.executable, str(BATTERY), "--results_dir", str(sd),
+                       "--device", args.device], f"battery seed {seed}")
+        try:
+            b = json.loads((sd / "battery.json").read_text(encoding="utf-8"))
+            notify(f"[L5-DEV seed {seed}] tax M3 {b['M3']['delta_tax']:+.4f} | "
+                   f"M2b {b['M2b']['delta_tax']:+.4f} | gates "
+                   f"{b['M3']['table_stats']['gate']:+.3f}/{b['M2b']['table_stats']['gate']:+.3f}")
+        except Exception:
+            pass
     report()
+    _, crit = criteria()
+    notify("[L5-DEV CRITERIA] " + " ".join(
+        f"{k}:{'PASS' if v.get('pass') else 'FAIL'}"
+        for k, v in crit.items() if isinstance(v, dict)))
 
 
 if __name__ == "__main__":
