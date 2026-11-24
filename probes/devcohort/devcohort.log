@@ -1,0 +1,145 @@
+[11-24 15:16:09] GPU free (max across GPUs): 3398 MiB
+CUDA ok: NVIDIA GeForce RTX 5090
+[11-24 15:16:12] skip battery seed 2234 (exists)
+[11-24 15:16:12] RUN battery seed 3234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_3234
+[11-24 15:16:15] battery seed 3234: rc=2 in 0.1 min
+[11-24 15:16:15] RUN battery seed 1234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1234
+[11-24 15:16:19] battery seed 1234: rc=2 in 0.1 min
+[11-24 15:16:19] RUN battery seed 505
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_505
+[11-24 15:16:23] battery seed 505: rc=2 in 0.1 min
+[11-24 15:16:23] RUN battery seed 606
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_606
+[11-24 15:16:27] battery seed 606: rc=2 in 0.1 min
+[11-24 15:16:27] RUN battery seed 707
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_707
+[11-24 15:16:31] battery seed 707: rc=2 in 0.1 min
+[11-24 15:16:31] RUN battery seed 808
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_808
+[11-24 15:16:35] battery seed 808: rc=2 in 0.1 min
+[11-24 15:16:35] RUN battery seed 909
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_909
+[11-24 15:16:39] battery seed 909: rc=2 in 0.1 min
+[11-24 15:16:39] RUN battery seed 1010
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1010
+[11-24 15:16:43] battery seed 1010: rc=2 in 0.1 min
+[11-24 15:16:43] RUN battery seed 1111
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1111
+[11-24 15:16:47] battery seed 1111: rc=2 in 0.1 min
+[11-24 15:16:47] RUN battery seed 1212
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1212
+[11-24 15:16:51] battery seed 1212: rc=2 in 0.1 min
+[11-24 15:16:51] RUN battery seed 1313
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
+[11-24 15:16:55] battery seed 1313: rc=2 in 0.1 min
+[11-24 15:17:04] GPU free (max across GPUs): 3066 MiB
+CUDA ok: NVIDIA GeForce RTX 5090
+[11-24 15:17:06] skip battery seed 2234 (exists)
+[11-24 15:17:06] RUN battery seed 3234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_3234
+[11-24 15:17:10] battery seed 3234: rc=2 in 0.1 min
+[11-24 15:17:10] RUN battery seed 1234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1234
+[11-24 15:17:14] battery seed 1234: rc=2 in 0.1 min
+[11-24 15:17:14] RUN battery seed 505
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_505
+[11-24 15:17:18] battery seed 505: rc=2 in 0.1 min
+[11-24 15:17:18] RUN battery seed 606
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_606
+[11-24 15:17:22] battery seed 606: rc=2 in 0.1 min
+[11-24 15:17:22] RUN battery seed 707
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_707
+[11-24 15:17:26] battery seed 707: rc=2 in 0.1 min
+[11-24 15:17:26] RUN battery seed 808
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_808
+[11-24 15:17:30] battery seed 808: rc=2 in 0.1 min
+[11-24 15:17:30] RUN battery seed 909
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_909
+[11-24 15:17:34] battery seed 909: rc=2 in 0.1 min
+[11-24 15:17:34] RUN battery seed 1010
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1010
+[11-24 15:17:37] battery seed 1010: rc=2 in 0.1 min
+[11-24 15:17:37] RUN battery seed 1111
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1111
+[11-24 15:17:41] battery seed 1111: rc=2 in 0.1 min
+[11-24 15:17:41] RUN battery seed 1212
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1212
+[11-24 15:17:45] battery seed 1212: rc=2 in 0.1 min
+[11-24 15:17:45] RUN battery seed 1313
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
+[11-24 15:17:49] battery seed 1313: rc=2 in 0.1 min
+[11-24 15:17:52] GPU free (max across GPUs): 2824 MiB
+CUDA ok: NVIDIA GeForce RTX 5090
+[11-24 15:17:55] skip battery seed 2234 (exists)
+[11-24 15:17:55] RUN battery seed 3234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_3234
+[11-24 15:17:59] battery seed 3234: rc=2 in 0.1 min
+[11-24 15:17:59] RUN battery seed 1234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1234
+[11-24 15:18:02] battery seed 1234: rc=2 in 0.1 min
+[11-24 15:18:02] RUN battery seed 505
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_505
+[11-24 15:18:06] battery seed 505: rc=2 in 0.1 min
+[11-24 15:18:06] RUN battery seed 606
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_606
+[11-24 15:18:10] battery seed 606: rc=2 in 0.1 min
+[11-24 15:18:10] RUN battery seed 707
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_707
+[11-24 15:18:14] battery seed 707: rc=2 in 0.1 min
+[11-24 15:18:14] RUN battery seed 808
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_808
+[11-24 15:18:18] battery seed 808: rc=2 in 0.1 min
+[11-24 15:18:18] RUN battery seed 909
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_909
+[11-24 15:18:22] battery seed 909: rc=2 in 0.1 min
+[11-24 15:18:22] RUN battery seed 1010
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1010
+[11-24 15:18:26] battery seed 1010: rc=2 in 0.1 min
+[11-24 15:18:26] RUN battery seed 1111
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1111
+[11-24 15:18:30] battery seed 1111: rc=2 in 0.1 min
+[11-24 15:18:30] RUN battery seed 1212
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1212
+[11-24 15:18:34] battery seed 1212: rc=2 in 0.1 min
+[11-24 15:18:34] RUN battery seed 1313
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
+[11-24 15:18:38] battery seed 1313: rc=2 in 0.1 min
+[11-24 15:18:46] GPU free (max across GPUs): 2810 MiB
+CUDA ok: NVIDIA GeForce RTX 5090
+[11-24 15:18:48] skip battery seed 2234 (exists)
+[11-24 15:18:48] RUN battery seed 3234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_3234
+[11-24 15:18:52] battery seed 3234: rc=2 in 0.1 min
+[11-24 15:18:52] RUN battery seed 1234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1234
+[11-24 15:18:56] battery seed 1234: rc=2 in 0.1 min
+[11-24 15:18:56] RUN battery seed 505
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_505
+[11-24 15:18:59] battery seed 505: rc=2 in 0.1 min
+[11-24 15:18:59] RUN battery seed 606
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_606
+[11-24 15:19:05] battery seed 606: rc=2 in 0.1 min
+[11-24 15:19:05] RUN battery seed 707
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_707
+[11-24 15:19:09] battery seed 707: rc=2 in 0.1 min
+[11-24 15:19:09] RUN battery seed 808
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_808
+[11-24 15:19:14] battery seed 808: rc=2 in 0.1 min
+[11-24 15:19:14] RUN battery seed 909
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_909
+[11-24 15:19:18] battery seed 909: rc=2 in 0.1 min
+[11-24 15:19:18] RUN battery seed 1010
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1010
+[11-24 15:19:22] battery seed 1010: rc=2 in 0.1 min
+[11-24 15:19:22] RUN battery seed 1111
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1111
+[11-24 15:19:26] battery seed 1111: rc=2 in 0.1 min
+[11-24 15:19:26] RUN battery seed 1212
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1212
+[11-24 15:19:30] battery seed 1212: rc=2 in 0.1 min
+[11-24 15:19:30] RUN battery seed 1313
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
+[11-24 15:19:34] battery seed 1313: rc=2 in 0.1 min
+[11-24 15:19:34] wrote MORNING_REPORT.md
