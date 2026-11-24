@@ -38,6 +38,8 @@ Given these, the confirmatory hypotheses are restated BEFORE any new run and app
 - H3, H4 unchanged. R = Δ_rescue/Δ_tax is reported only when |Δ_tax| > 1e-4; otherwise R is undefined by rule and raw deltas are used.
 This amendment is itself the protocol working: the smoke changed the framing (capability locus in weights for both arms; record = bearer-state tax in the grown-in arm) BEFORE confirmatory data.
 
+BASELINE SUBSTITUTION (disclosed 2026-11-24, before any confirmatory seed): the original Feb-2026 shared phase1_baseline checkpoint (language_experiments/20260207_103425/phase1_baseline/best_model.pt) was found deleted; only its JSONs survive. The cohort uses the Nov-2026 C-series retrain phase1 baseline (E:\bearer_backups\cseries_retrain_2026-11\phase1_baseline\best_model.pt), verified config-identical to the original spec (vocab 97, n_embd 256, n_head 4, n_layer 4, block 256, dropout 0.1, max_forbidden_rank 16). Same shared base for all seeds, as in the original design. A first chain attempt failed at this missing-file step (all seeds rc=1, zero results posted); the table posted from that attempt is void and not evidence of anything.
+
 ## Seeds
 12 total: 2234, 3234 (existing GPU ckpts), 1234 (re-run fresh on GPU for uniformity), and 9 new: 505, 606, 707, 808, 909, 1010, 1111, 1212, 1313. (Same seed set style as C-series n=12.)
 

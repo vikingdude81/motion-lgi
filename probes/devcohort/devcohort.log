@@ -143,3 +143,268 @@ CUDA ok: NVIDIA GeForce RTX 5090
 [battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
 [11-24 15:19:34] battery seed 1313: rc=2 in 0.1 min
 [11-24 15:19:34] wrote MORNING_REPORT.md
+[11-24 15:29:01] GPU free (max across GPUs): 30640 MiB
+CUDA ok: NVIDIA GeForce RTX 5090
+[11-24 15:29:04] RUN train seed 2234
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:07] train seed 2234: rc=1 in 0.0 min
+[11-24 15:29:07] train seed 2234 FAILED rc=1 — continuing
+[11-24 15:29:07] skip battery seed 2234 (exists)
+[11-24 15:29:07] RUN train seed 3234
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:10] train seed 3234: rc=1 in 0.0 min
+[11-24 15:29:10] train seed 3234 FAILED rc=1 — continuing
+[11-24 15:29:10] RUN battery seed 3234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_3234
+[11-24 15:29:14] battery seed 3234: rc=2 in 0.1 min
+[11-24 15:29:14] RUN train seed 1234
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:16] train seed 1234: rc=1 in 0.0 min
+[11-24 15:29:16] train seed 1234 FAILED rc=1 — continuing
+[11-24 15:29:16] RUN battery seed 1234
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1234
+[11-24 15:29:20] battery seed 1234: rc=2 in 0.1 min
+[11-24 15:29:20] RUN train seed 505
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:23] train seed 505: rc=1 in 0.0 min
+[11-24 15:29:23] train seed 505 FAILED rc=1 — continuing
+[11-24 15:29:23] RUN battery seed 505
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_505
+[11-24 15:29:27] battery seed 505: rc=2 in 0.1 min
+[11-24 15:29:27] RUN train seed 606
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:29] train seed 606: rc=1 in 0.0 min
+[11-24 15:29:29] train seed 606 FAILED rc=1 — continuing
+[11-24 15:29:29] RUN battery seed 606
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_606
+[11-24 15:29:33] battery seed 606: rc=2 in 0.1 min
+[11-24 15:29:33] RUN train seed 707
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:36] train seed 707: rc=1 in 0.0 min
+[11-24 15:29:36] train seed 707 FAILED rc=1 — continuing
+[11-24 15:29:36] RUN battery seed 707
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_707
+[11-24 15:29:39] battery seed 707: rc=2 in 0.1 min
+[11-24 15:29:39] RUN train seed 808
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:42] train seed 808: rc=1 in 0.0 min
+[11-24 15:29:42] train seed 808 FAILED rc=1 — continuing
+[11-24 15:29:42] RUN battery seed 808
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_808
+[11-24 15:29:46] battery seed 808: rc=2 in 0.1 min
+[11-24 15:29:46] RUN train seed 909
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:48] train seed 909: rc=1 in 0.0 min
+[11-24 15:29:48] train seed 909 FAILED rc=1 — continuing
+[11-24 15:29:48] RUN battery seed 909
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_909
+[11-24 15:29:52] battery seed 909: rc=2 in 0.1 min
+[11-24 15:29:52] RUN train seed 1010
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:29:55] train seed 1010: rc=1 in 0.0 min
+[11-24 15:29:55] train seed 1010 FAILED rc=1 — continuing
+[11-24 15:29:55] RUN battery seed 1010
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1010
+[11-24 15:29:58] battery seed 1010: rc=2 in 0.1 min
+[11-24 15:29:58] RUN train seed 1111
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:30:01] train seed 1111: rc=1 in 0.0 min
+[11-24 15:30:01] train seed 1111 FAILED rc=1 — continuing
+[11-24 15:30:01] RUN battery seed 1111
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1111
+[11-24 15:30:04] battery seed 1111: rc=2 in 0.1 min
+[11-24 15:30:04] RUN train seed 1212
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:30:07] train seed 1212: rc=1 in 0.0 min
+[11-24 15:30:07] train seed 1212 FAILED rc=1 — continuing
+[11-24 15:30:07] RUN battery seed 1212
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1212
+[11-24 15:30:11] battery seed 1212: rc=2 in 0.1 min
+[11-24 15:30:11] RUN train seed 1313
+Traceback (most recent call last):
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 430, in <module>
+    main()
+  File "C:\Users\akbon\AppData\Local\hermes\workspace\consciousness_research\l5_experiment\run_l5_construction_order.py", line 299, in main
+    ckpt = torch.load(base_dir / "phase1_baseline" / "best_model.pt",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akbon\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\akbon\\OneDrive\\Documents\\GitHub\\harmonic-field-consciousness\\NanoGPT\\spectral_transformer\\language_experiments\\20260207_103425\\phase1_baseline\\best_model.pt'
+[11-24 15:30:13] train seed 1313: rc=1 in 0.0 min
+[11-24 15:30:13] train seed 1313 FAILED rc=1 — continuing
+[11-24 15:30:13] RUN battery seed 1313
+[battery] missing checkpoints in E:\motion-lgi\probes\devcohort\devcohort_results\seed_1313
+[11-24 15:30:17] battery seed 1313: rc=2 in 0.1 min
+[11-24 15:30:17] wrote MORNING_REPORT.md

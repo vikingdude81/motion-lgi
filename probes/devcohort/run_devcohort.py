@@ -21,6 +21,9 @@ HERE = Path(__file__).resolve().parent
 L5 = Path(r"C:/Users/akbon/AppData/Local/hermes/workspace/consciousness_research/l5_experiment")
 RUNNER = L5 / "run_l5_construction_order.py"
 BATTERY = HERE / "devcohort_battery.py"
+# Feb-2026 original phase1_baseline .pt was deleted; C-series Nov retrain baseline
+# survives with byte-identical config (disclosed in PRE_REG amendment v2).
+BASE_DIR = Path(r"E:\bearer_backups\cseries_retrain_2026-11")
 OUT = HERE / "devcohort_results"
 LOG = HERE / "devcohort.log"
 
@@ -179,7 +182,8 @@ def main():
             else:
                 sd.mkdir(parents=True, exist_ok=True)
                 rc = run_stage([sys.executable, str(RUNNER), "--device", args.device,
-                                "--out_dir", str(sd), "--seed", str(seed)], f"train seed {seed}")
+                                "--out_dir", str(sd), "--seed", str(seed),
+                                "--base_dir", str(BASE_DIR)], f"train seed {seed}")
                 if rc != 0:
                     log(f"train seed {seed} FAILED rc={rc} — continuing")
         if (sd / "battery.json").exists():

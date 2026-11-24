@@ -1,6 +1,6 @@
 # L5-DEV morning report
 
-generated: 2026-11-24 15:19  protocol: PRE_REG.md 2026-11-24  n=1 seeds
+generated: 2026-11-24 15:30  protocol: PRE_REG.md 2026-11-24  n=1 seeds
 
 **H1p: PASS** — {"pass": true, "count": "1/1", "abs_tax_diff_mean": 0.502109336964786, "ci95": [0.502109336964786, 0.502109336964786]}
 **H2p: PASS** — {"pass": true, "count": "2/2"}
