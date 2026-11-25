@@ -1,0 +1,36 @@
+[battery] M3_grown_in: present=1.9984 erased=1.6743 sham_d=+0.000000 xplant=1.7244 tax=-0.3240 rescue_x=-0.0500 rescue_r=-0.0028
+[battery] M2b_retrofit: present=0.5415 erased=0.5415 sham_d=+0.000000 xplant=0.5415 tax=-0.0000 rescue_x=+0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_2234\battery.json
+[battery] M3_grown_in: present=1.7345 erased=1.5159 sham_d=+0.000000 xplant=1.5314 tax=-0.2186 rescue_x=-0.0154 rescue_r=+0.0114
+[battery] M2b_retrofit: present=0.5414 erased=0.5414 sham_d=+0.000000 xplant=0.5414 tax=+0.0000 rescue_x=-0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_3234\battery.json
+[battery] M3_grown_in: present=2.1800 erased=1.6757 sham_d=+0.000000 xplant=1.6759 tax=-0.5043 rescue_x=-0.0002 rescue_r=-0.0011
+[battery] M2b_retrofit: present=0.5411 erased=0.5411 sham_d=+0.000000 xplant=0.5411 tax=-0.0000 rescue_x=+0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_1234\battery.json
+[battery] M3_grown_in: present=2.1009 erased=1.7329 sham_d=+0.000000 xplant=1.8210 tax=-0.3679 rescue_x=-0.0880 rescue_r=-0.0080
+[battery] M2b_retrofit: present=0.5374 erased=0.5374 sham_d=+0.000000 xplant=0.5374 tax=-0.0000 rescue_x=-0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_505\battery.json
+[battery] M3_grown_in: present=1.9393 erased=1.5742 sham_d=+0.000000 xplant=1.6178 tax=-0.3651 rescue_x=-0.0437 rescue_r=-0.0045
+[battery] M2b_retrofit: present=0.5398 erased=0.5398 sham_d=+0.000000 xplant=0.5398 tax=-0.0000 rescue_x=-0.0000 rescue_r=+0.0000
+[battery] wrote devcohort_traj\seed_606\battery.json
+[battery] M3_grown_in: present=2.0218 erased=1.6129 sham_d=+0.000000 xplant=1.5362 tax=-0.4089 rescue_x=+0.0767 rescue_r=+0.0038
+[battery] M2b_retrofit: present=0.5405 erased=0.5405 sham_d=+0.000000 xplant=0.5405 tax=-0.0000 rescue_x=-0.0000 rescue_r=+0.0000
+[battery] wrote devcohort_traj\seed_707\battery.json
+[battery] M3_grown_in: present=2.0592 erased=1.8098 sham_d=+0.000000 xplant=1.8522 tax=-0.2494 rescue_x=-0.0425 rescue_r=+0.0046
+[battery] M2b_retrofit: present=0.5395 erased=0.5395 sham_d=+0.000000 xplant=0.5395 tax=-0.0000 rescue_x=+0.0000 rescue_r=+0.0000
+[battery] wrote devcohort_traj\seed_808\battery.json
+[battery] M3_grown_in: present=1.8319 erased=1.4964 sham_d=+0.000000 xplant=1.5436 tax=-0.3354 rescue_x=-0.0472 rescue_r=-0.0028
+[battery] M2b_retrofit: present=0.5386 erased=0.5386 sham_d=+0.000000 xplant=0.5386 tax=+0.0000 rescue_x=-0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_909\battery.json
+[battery] M3_grown_in: present=1.9471 erased=1.6285 sham_d=+0.000000 xplant=1.5933 tax=-0.3186 rescue_x=+0.0352 rescue_r=+0.0044
+[battery] M2b_retrofit: present=0.5405 erased=0.5405 sham_d=+0.000000 xplant=0.5405 tax=+0.0000 rescue_x=-0.0000 rescue_r=+0.0000
+[battery] wrote devcohort_traj\seed_1010\battery.json
+[battery] M3_grown_in: present=2.1679 erased=1.9754 sham_d=+0.000000 xplant=1.9631 tax=-0.1925 rescue_x=+0.0123 rescue_r=-0.0013
+[battery] M2b_retrofit: present=0.5398 erased=0.5398 sham_d=+0.000000 xplant=0.5398 tax=-0.0000 rescue_x=+0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_1111\battery.json
+[battery] M3_grown_in: present=1.9271 erased=1.7482 sham_d=+0.000000 xplant=1.7486 tax=-0.1789 rescue_x=-0.0004 rescue_r=+0.0012
+[battery] M2b_retrofit: present=0.5403 erased=0.5403 sham_d=+0.000000 xplant=0.5403 tax=-0.0000 rescue_x=-0.0000 rescue_r=-0.0000
+[battery] wrote devcohort_traj\seed_1212\battery.json
+[battery] M3_grown_in: present=2.0916 erased=1.8196 sham_d=+0.000000 xplant=1.8374 tax=-0.2720 rescue_x=-0.0178 rescue_r=-0.0022
+[battery] M2b_retrofit: present=0.5413 erased=0.5413 sham_d=+0.000000 xplant=0.5413 tax=+0.0000 rescue_x=+0.0000 rescue_r=+0.0000
+[battery] wrote devcohort_traj\seed_1313\battery.json
