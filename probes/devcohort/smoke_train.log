@@ -1,0 +1,30 @@
+baseline config: {'vocab_size': 97, 'n_embd': 256, 'n_head': 4, 'n_layer': 4, 'block_size': 256, 'dropout': 0.1, 'use_grl': False, 'grl_layers': None, 'max_forbidden_rank': 16}  scratch_mode=False
+train steps/epoch: 913  val samples: 3256
+
+[M1_vanilla] evaluating: record present vs record erased
+[M1_vanilla] NLL full=0.5183 erased=0.5183 deltaNLL=+0.00000 CI95=(+0.00000,+0.00000) independent
+(saved \c\Users\akbon\AppData\Local\hermes\cache\scratch\smoke_seed505\l5_construction_order_results.json)
+
+[M2a_inference_retrofit] evaluating: record present vs record erased
+[M2a_inference_retrofit] NLL full=0.5183 erased=0.5183 deltaNLL=+0.00000 CI95=(+0.00000,+0.00000) independent
+[M2a_inference_retrofit] channel: {'gate': 0.0, 'n_written': 512, 'read_norm_ratio': 0.0, 'attn_entropy': 6.225151062011719}
+(saved \c\Users\akbon\AppData\Local\hermes\cache\scratch\smoke_seed505\l5_construction_order_results.json)
+
+[M2b_adapted_retrofit] training: epochs<=10, lr=0.0003
+[M2b_adapted_retrofit] ep0 step50/913 loss=0.6115 (4s)
+[M2b_adapted_retrofit] ep0 step100/913 loss=0.6158 (5s)
+[M2b_adapted_retrofit] ep0 step150/913 loss=0.6168 (6s)
+[M2b_adapted_retrofit] ep0 step200/913 loss=0.6190 (7s)
+[M2b_adapted_retrofit] ep0 step250/913 loss=0.6201 (8s)
+[M2b_adapted_retrofit] ep0 step300/913 loss=0.6214 (9s)
+[M2b_adapted_retrofit] ep0 step350/913 loss=0.6222 (10s)
+[M2b_adapted_retrofit] ep0 step400/913 loss=0.6229 (11s)
+[M2b_adapted_retrofit] ep0 step450/913 loss=0.6232 (12s)
+[M2b_adapted_retrofit] ep0 step500/913 loss=0.6248 (13s)
+[M2b_adapted_retrofit] ep0 step550/913 loss=0.6253 (14s)
+[M2b_adapted_retrofit] ep0 step600/913 loss=0.6259 (15s)
+[M2b_adapted_retrofit] ep0 step650/913 loss=0.6262 (16s)
+[M2b_adapted_retrofit] ep0 step700/913 loss=0.6268 (17s)
+[M2b_adapted_retrofit] ep0 step750/913 loss=0.6272 (18s)
+[M2b_adapted_retrofit] ep0 step800/913 loss=0.6273 (20s)
+[M2b_adapted_retrofit] ep0 step850/913 loss=0.6278 (23s)
